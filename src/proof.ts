@@ -27,7 +27,7 @@ const proofSchema = z.object({
   timestampedAt: optionalText,
   ledger: ledgerSchema.optional(),
   verifyUrl: optionalText,
-  sealedAt: z.iso.datetime({ message: 'sealedAt must be an ISO-8601 UTC timestamp' }),
+  sealedAt: z.iso.datetime({ error: 'sealedAt must be an ISO-8601 UTC timestamp' }),
 });
 
 function toObject(input: ProofV1 | string | Uint8Array): unknown {
