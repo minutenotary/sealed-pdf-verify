@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 No change to the library, the CLI or the browser page.
 
+### Added
+
+- Browser extension (`extension/`): the browser page packaged as a Manifest V3
+  extension for Chrome, Edge, Opera and Firefox, opened from the toolbar, with
+  no permissions. `npm run build:extension` builds it, `npm run zip:extension`
+  writes the store uploads; store listing drafts in `extension/STORE_LISTING.md`.
+
 ### Changed
 
 - `trust/issuers.json` lists the issuer's official key fingerprint, read from

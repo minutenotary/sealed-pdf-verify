@@ -6,3 +6,4 @@ docs/site
 .DS_Store
 *.log
 .vite
+extension/release

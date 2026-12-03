@@ -4,7 +4,16 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'web/dist', 'coverage', 'node_modules', 'test/fixtures', 'docs/site'],
+    ignores: [
+      'dist',
+      'web/dist',
+      'extension/dist',
+      'extension/release',
+      'coverage',
+      'node_modules',
+      'test/fixtures',
+      'docs/site',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -50,5 +59,10 @@ export default tseslint.config(
       ...tseslint.configs.disableTypeChecked.languageOptions,
       globals: { ...globals.node },
     },
+  },
+  {
+    // The extension's background script runs in the browser, not in Node.
+    files: ['extension/public/**/*.js'],
+    languageOptions: { globals: { ...globals.webextensions } },
   },
 );

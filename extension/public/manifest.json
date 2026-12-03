@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Sealed PDF Verify",
+  "version": "0.1.1",
+  "description": "Check a sealed PDF against its proof file, fully offline: SHA-256 hash, ECDSA signature, RFC 3161 timestamp and ledger.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Verify a sealed PDF",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sealed-pdf-verify@extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

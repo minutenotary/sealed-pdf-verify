@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- Sealed PDF Verify icon, 16 px cut: plain ring, heavier strokes. Source for public/icons/icon-16.png. -->
+  <circle cx="48" cy="48" r="46" fill="#231f19"/>
+  <g fill="none" stroke="#fbfaf7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="48" cy="48" r="31" stroke-width="7"/>
+    <path d="M33 49.5L43.5 60L63.5 38" stroke-width="9"/>
+  </g>
+</svg>

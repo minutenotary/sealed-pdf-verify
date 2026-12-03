@@ -1,5 +1,6 @@
 dist
 web/dist
+extension/release
 coverage
 node_modules
 test/fixtures

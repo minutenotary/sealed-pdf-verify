@@ -21,6 +21,9 @@ timestamp), and that the seal sits in the issuer's public append-only ledger.
 - **Browser page** (`web/`): drop a PDF and its proof, read the verdict; one
   HTML file that works from `file://` and offline. Hosted copy:
   <https://minutenotary.github.io/sealed-pdf-verify/>.
+- **Browser extension** (`extension/`): the same page from the toolbar in
+  Chrome, Edge, Opera and Firefox, with no permissions; see
+  [Browser extension](#browser-extension).
 
 Documentation: <https://sealed-pdf-verify.readthedocs.io/>.
 
@@ -398,6 +401,33 @@ facts: { sealId, documentHash, computedHash, fingerprint, sealedAt, timestampTim
 `genuine` = hash ≠ mismatch AND signature = valid AND key ≠ rejected AND
 timestamp ≠ invalid AND ledger ≠ inconsistent. Any failing check → `altered`.
 Unreadable proof → `incomplete`.
+
+## Browser extension
+
+`extension/` packages the browser page as a Manifest V3 extension: the
+toolbar button opens the same verifier in its own tab. It requests no
+permissions and no site access, has no content scripts, makes no network
+requests and runs no remote code.
+
+Privacy: the extension collects no data. The files you choose are read in
+memory by the extension page, are never uploaded, stored or sent anywhere,
+and are gone when you close the tab.
+
+```bash
+npm run build:extension   # extension/dist/, the unpacked extension
+npm run zip:extension     # extension/release/: a zip for Chrome, Edge and Opera, one for Firefox
+```
+
+To load it unpacked:
+
+- Chrome, Edge, Opera: open `chrome://extensions` (`edge://extensions`,
+  `opera://extensions`), turn on developer mode, choose **Load unpacked** and
+  pick `extension/dist`.
+- Firefox 140 or later: open `about:debugging#/runtime/this-firefox`, choose
+  **Load Temporary Add-on** and pick `extension/dist/manifest.json`.
+
+Store listing drafts are in
+[`extension/STORE_LISTING.md`](extension/STORE_LISTING.md).
 
 ## Development
 

@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Fails when src/, cli/, web/src/ or test/ mention the issuer's brand. The
-// brand may appear only in README, LICENSE, package.json, docs and the
-// footer of web/index.html.
+// Fails when src/, cli/, web/src/, extension/ or test/ mention the issuer's
+// brand. The brand may appear only in README, LICENSE, package.json, docs and
+// the footer of web/index.html. The extension's build output is skipped: its
+// page is web/index.html, footer included.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const scanned = ['src', 'cli', 'web/src', 'test'];
+const scanned = ['src', 'cli', 'web/src', 'extension', 'test'];
+const skipped = new Set(['extension/dist', 'extension/release'].map((dir) => join(root, dir)));
 const patterns = [/minute/i, /notary/i];
 
 function listDir(dir) {
@@ -21,6 +23,7 @@ function listDir(dir) {
 function walk(dir, out) {
   for (const name of listDir(dir)) {
     const full = join(dir, name);
+    if (skipped.has(full)) continue;
     if (statSync(full).isDirectory()) walk(full, out);
     else out.push(full);
   }

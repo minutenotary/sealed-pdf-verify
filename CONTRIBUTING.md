@@ -12,9 +12,9 @@ Thanks for helping keep this verifier correct. A few rules keep it trustworthy.
 3. **Runtime-neutral library.** `src/` must not import `node:*`; ESLint
    enforces it. Node-only code lives in `cli/`.
 4. **No issuer branding in code.** `scripts/check-no-brand.mjs` fails the
-   build if `src/`, `cli/`, `web/src/` or `test/` mention the issuer. The
-   brand belongs in README, LICENSE, `package.json`, docs and the footer of
-   `web/index.html` only.
+   build if `src/`, `cli/`, `web/src/`, `extension/` or `test/` mention the
+   issuer. The brand belongs in README, LICENSE, `package.json`, docs and the
+   footer of `web/index.html` only.
 5. **Spec changes bump the schema.** A change to the proof format is a new
    `schemaVersion`; the verifier must keep accepting the old one.
 
