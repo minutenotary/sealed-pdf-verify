@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sealed PDF Verify",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Check a sealed PDF against its proof file, fully offline: SHA-256 hash, ECDSA signature, RFC 3161 timestamp and ledger.",
   "icons": {
     "16": "icons/icon-16.png",

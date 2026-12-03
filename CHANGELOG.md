@@ -6,7 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-No change to the library, the CLI or the browser page.
+## [0.1.2] - 2026-12-04
+
+No behaviour change in the library, the CLI or the browser page.
 
 ### Added
 
@@ -20,6 +22,8 @@ No change to the library, the CLI or the browser page.
 - `trust/issuers.json` lists the issuer's official key fingerprint, read from
   its verification page (minutenotary.ca/verify) on 2026-11-17, instead of an
   empty template. The README and the fingerprint guide point to that page.
+- The proof schema gives its `sealedAt` error text through zod 4's `error`
+  option instead of the deprecated `message` option; the text is the same.
 
 ## [0.1.1] - 2026-11-05
 
